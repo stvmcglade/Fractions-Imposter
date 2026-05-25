@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraction Impostor Mission</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars stars-a"></div>
+  <div class="stars stars-b"></div>
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Year 9 Maths | Victorian Classroom Mission</p>
+        <h1>Fraction Impostor Mission</h1>
+        <p class="intro">
+          A mystery saboteur has scrambled the ship systems. Solve fraction tasks, clear each room,
+          and expose the impostor before the ship loses power.
+        </p>
+        <div class="student-entry">
+          <label class="input-label" for="student-name-input">Student Name For Certificate</label>
+          <input id="student-name-input" type="text" maxlength="40" placeholder="Optional: enter your name">
+          <p class="hint-copy">If left blank, the certificate will use the title Crewmate.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="start-btn" class="primary-btn">Start Mission</button>
+          <button id="how-btn" class="ghost-btn">How To Play</button>
+        </div>
+      </div>
+      <div class="hero-art-panel" aria-hidden="true">
+        <img class="hero-art" src="assets/ship-repair-scene.png" alt="">
+      </div>
+    </section>
+
+    <section id="game-board" class="game-board hidden">
+      <aside class="status-panel">
+        <div class="status-card">
+          <p class="status-label">Current Room</p>
+          <h2 id="level-name">Reactor Bay</h2>
+          <p id="level-tagline" class="status-copy"></p>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card compact">
+            <p class="status-label">Score</p>
+            <p id="score-value" class="status-value">0</p>
+          </div>
+          <div class="status-card compact">
+            <p class="status-label">Shields</p>
+            <p id="lives-value" class="status-value">5</p>
+          </div>
+          <div class="status-card compact">
+            <p class="status-label">Streak</p>
+            <p id="streak-value" class="status-value">0</p>
+          </div>
+          <div class="status-card compact">
+            <p class="status-label">Task</p>
+            <p id="task-count" class="status-value">1 / 10</p>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="meter-labels">
+            <span>Ship Power</span>
+            <span id="power-text">100%</span>
+          </div>
+          <div class="meter-track">
+            <div id="power-bar" class="meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="meter-labels">
+            <span>Impostor Scan</span>
+            <span id="scan-text">0%</span>
+          </div>
+          <div class="meter-track danger">
+            <div id="scan-bar" class="meter-fill danger"></div>
+          </div>
+        </div>
+
+        <div class="status-card task-list-card">
+          <p class="status-label">Mission Rooms</p>
+          <ul id="level-list" class="level-list"></ul>
+        </div>
+      </aside>
+
+      <section class="play-panel">
+        <div class="scene-card">
+          <img id="scene-image" class="scene-image" src="assets/ship-repair-scene.png" alt="Cartoon crewmates repairing the spaceship while a hidden impostor watches.">
+        </div>
+
+        <div class="question-card">
+          <div class="question-topline">
+            <span class="chip">Emergency Task</span>
+            <span id="difficulty-chip" class="chip alt">Level 1</span>
+          </div>
+          <h3 id="question-title">Preparing mission...</h3>
+          <p id="question-prompt" class="question-prompt"></p>
+
+          <div id="visual-area" class="visual-area"></div>
+
+          <form id="answer-form" class="answer-form">
+            <label class="input-label" for="answer-input">Enter your answer</label>
+            <div class="answer-row">
+              <input
+                id="answer-input"
+                name="answer"
+                type="text"
+                autocomplete="off"
+                placeholder="Example: 3/4"
+                aria-describedby="answer-hint"
+              >
+              <button class="primary-btn" type="submit">Submit</button>
+            </div>
+            <p id="answer-hint" class="hint-copy">
+              Fractions can be entered like 3/4. Whole numbers and decimals are also accepted when asked.
+            </p>
+          </form>
+
+          <div id="choice-grid" class="choice-grid hidden"></div>
+
+          <div class="secondary-actions">
+            <button id="skip-btn" class="ghost-btn" type="button">Use Shield Hint</button>
+            <button id="restart-btn" class="ghost-btn" type="button">Restart Mission</button>
+          </div>
+        </div>
+
+        <div class="feedback-card">
+          <p class="status-label">Ship Log</p>
+          <p id="feedback-message" class="feedback-message">
+            Welcome aboard. Finish each maths task to restore systems and narrow down the impostor.
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <section id="overlay" class="overlay hidden" aria-live="polite">
+      <div class="overlay-card">
+        <p id="overlay-eyebrow" class="eyebrow">Mission Briefing</p>
+        <h2 id="overlay-title">How To Play</h2>
+        <div id="overlay-body" class="overlay-body"></div>
+        <div class="overlay-actions">
+          <button id="overlay-secondary-btn" class="ghost-btn hidden" type="button">Download</button>
+          <button id="overlay-btn" class="primary-btn">Continue</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
